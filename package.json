@@ -1,0 +1,31 @@
+{
+  "name": "action-update-major-tag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keep a floating major version tag (v1, v2, ...) pointed at the latest release",
+  "author": "Alley Interactive",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alleyinteractive/action-update-major-tag.git"
+  },
+  "scripts": {
+    "build": "npm run prettier && npm run typecheck && npm run package",
+    "package": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "prettier": "prettier --check .",
+    "prettier:fix": "prettier --write .",
+    "test": "node --test \"__tests__/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  }
+}
