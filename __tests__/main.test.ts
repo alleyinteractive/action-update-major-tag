@@ -95,6 +95,18 @@ describe('promote', () => {
     assert.deepEqual(client.calls, [])
   })
 
+  it('skips releases before v1', async () => {
+    const client = new FakeTagClient({ 'v0.5.0': 'aaa' })
+
+    const result = await promote('v0.5.0', client)
+
+    assert.equal(result.updated, false)
+    assert.equal(result.majorTag, null)
+    assert.match(result.message, /before v1/)
+    assert.deepEqual(client.calls, [])
+    assert.equal(client.tags.has('v0'), false)
+  })
+
   it('throws when the tag does not exist', async () => {
     const client = new FakeTagClient({})
 
