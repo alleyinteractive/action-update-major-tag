@@ -24720,6 +24720,14 @@ async function promote(tag, client) {
       message: `${tag} is not a vX.Y.Z tag, skipping.`
     };
   }
+  if (majorTag === "v0") {
+    return {
+      majorTag: null,
+      sha: null,
+      updated: false,
+      message: `${tag} is before v1, skipping.`
+    };
+  }
   const sha = await client.getTagCommit(tag);
   if (!sha) {
     throw new Error(`Tag ${tag} does not exist in this repository.`);

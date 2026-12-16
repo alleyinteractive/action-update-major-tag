@@ -9,6 +9,8 @@ same commit. It leaves the major tag alone when:
 
 - The tag is not exactly `vX.Y.Z` (for example `v1.2.0-beta.1` or `1.2.0`).
 - The release is marked as a pre-release.
+- The release is before `v1` (for example `v0.5.0`). Under semver, 0.x minor
+  releases can break, so there is no floating `v0` tag.
 - A higher version already exists in the same major line, so publishing `v1.3.1`
   after `v1.10.0` doesn't move `v1` backward.
 
@@ -60,8 +62,8 @@ App token, for this workflow to run.
 
 ### `major-tag`
 
-The major tag for the release, such as `v1`. Empty when the tag was not
-`vX.Y.Z`.
+The major tag for the release, such as `v1`. Empty when the tag was not `vX.Y.Z`
+or was before `v1`.
 
 ### `sha`
 

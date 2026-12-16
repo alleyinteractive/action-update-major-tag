@@ -24,7 +24,7 @@ outputs:
   major-tag:
     description:
       'The major tag for the release (e.g. v1), or empty when the tag was not
-      vX.Y.Z.'
+      vX.Y.Z or was before v1.'
   sha:
     description: 'The commit the release tag points at.'
   updated:

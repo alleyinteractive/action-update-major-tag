@@ -26,6 +26,15 @@ export async function promote(
     }
   }
 
+  if (majorTag === 'v0') {
+    return {
+      majorTag: null,
+      sha: null,
+      updated: false,
+      message: `${tag} is before v1, skipping.`
+    }
+  }
+
   const sha = await client.getTagCommit(tag)
 
   if (!sha) {
