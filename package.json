@@ -1,6 +1,6 @@
 {
   "name": "action-update-major-tag",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Keep a floating major version tag (v1, v2, ...) pointed at the latest release",
